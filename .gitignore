@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# 本地开发笔记（不随项目发布）
+.workbuddy/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行日志与本地模型权重
+*.log
+*.gguf
+models/

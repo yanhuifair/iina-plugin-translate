@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>Hy-MT3 字幕翻译</title>
+</head>
+<body>
+  <div class="pref-section">
+    <label><input type="checkbox" data-type="bool" data-pref-key="autoStartBackend" /> 需要时自动启动本地模型服务</label>
+    <p class="small secondary pref-help">
+      翻译前检测到后端未运行时，自动在后台静默启动插件自带的启动脚本（不弹终端窗口），等待模型加载完成；翻译结束后立即关闭以释放内存。
+    </p>
+  </div>
+
+  <div class="pref-section">
+    <label><input type="checkbox" data-type="bool" data-pref-key="showProgress" /> 显示翻译进度</label>
+    <p class="small secondary pref-help">
+      翻译时在 IINA 画面上用 OSD 显示百分比、已翻译/总行数、平均速度与剩余时间（如「翻译中 45% 90/200 行 3.2行/s 剩余 12秒」）；关闭后只保留开始/完成提示。
+    </p>
+  </div>
+
+  <div class="pref-section">
+    <label><input type="checkbox" data-type="bool" data-pref-key="showOverlayProgress" /> 播放界面显示进度卡片</label>
+    <p class="small secondary pref-help">
+      翻译时在画面右上角叠加一个进度卡片（百分比、进度条、剩余时间），翻译完成或失败后自动隐藏。
+    </p>
+  </div>
+
+  <div class="pref-section">
+    <label><input type="checkbox" data-type="bool" data-pref-key="liveActivity" /> 在 Mac 灵动岛显示翻译进度</label>
+    <p class="small secondary pref-help">
+      需先安装并运行「HyMT 灵动岛进度」助手（macOS 27.3+）。翻译进度会推送到系统实时活动；
+      未安装助手时自动回退到画面内提示，不影响翻译。
+    </p>
+    <div style="margin-top: 2px">
+      <input id="liveActivityUrl" type="text" data-pref-key="liveActivityUrl" style="width: 100%" />
+    </div>
+  </div>
+
+  <div class="pref-section">
+    <label for="endpoint">本地服务地址</label>
+    <div style="margin-top: 2px">
+      <input id="endpoint" type="text" data-pref-key="endpoint" style="width: 100%" />
+    </div>
+    <p class="small secondary pref-help">
+      默认指向本机 llama-server 的 OpenAI 兼容接口。若修改端口，请同步修改启动脚本的 HYMT_PORT。
+    </p>
+  </div>
+
+  <div class="pref-section">
+    <label for="ffmpegPath">ffmpeg 路径（可选）</label>
+    <div style="margin-top: 2px">
+      <input id="ffmpegPath" type="text" data-pref-key="ffmpegPath" style="width: 100%" />
+    </div>
+    <p class="small secondary pref-help">
+      翻译内嵌字幕时需要 ffmpeg。留空会自动查找 /opt/homebrew/bin/ffmpeg、/usr/local/bin/ffmpeg、/usr/bin/ffmpeg。
+    </p>
+  </div>
+
+  <div class="pref-section">
+    <label for="model">模型别名</label>
+    <div style="margin-top: 2px">
+      <input id="model" type="text" data-pref-key="model" style="width: 100%" />
+    </div>
+    <p class="small secondary pref-help">启动脚本使用 --alias hy-mt3-7b，一般无需改动。</p>
+  </div>
+
+  <div class="pref-section">
+    <label for="sourceLang">源语言（可留 auto）</label>
+    <div style="margin-top: 2px">
+      <input id="sourceLang" type="text" data-pref-key="sourceLang" style="width: 100%" />
+    </div>
+    <p class="small secondary pref-help">auto = 自动识别；也可填语言全称，例如 英语、日语、韩语、法语。</p>
+  </div>
+
+  <div class="pref-section">
+    <label for="targetLang">目标语言</label>
+    <div style="margin-top: 2px">
+      <input id="targetLang" type="text" data-pref-key="targetLang" style="width: 100%" />
+    </div>
+    <p class="small secondary pref-help">
+      请使用语言全称：中文、繁體中文、英语、日语、韩语、法语、德语、西班牙语、俄语等。
+    </p>
+  </div>
+
+  <div class="pref-section">
+    <label for="subtitleTrackName">译文字幕轨名称</label>
+    <div style="margin-top: 2px">
+      <input id="subtitleTrackName" type="text" data-pref-key="subtitleTrackName" style="width: 100%" />
+    </div>
+    <p class="small secondary pref-help">
+      这条字幕轨在 IINA「字幕 → 字幕轨」菜单里显示的名字，默认「Hy-MT3 译文」。留空则沿用 mpv 默认行为（显示文件名）。
+    </p>
+  </div>
+
+  <div class="pref-section">
+    <label for="batchSize">每批行数（1 - 40）</label>
+    <div style="margin-top: 2px">
+      <input id="batchSize" type="number" data-type="int" data-pref-key="batchSize" />
+    </div>
+    <p class="small secondary pref-help">值越大请求越少，但占用上下文更多；7B 模型建议 8 - 16。</p>
+  </div>
+
+  <div class="pref-section">
+    <label for="concurrency">并发批数（1 - 8）</label>
+    <div style="margin-top: 2px">
+      <input id="concurrency" type="number" data-type="int" data-pref-key="concurrency" />
+    </div>
+    <p class="small secondary pref-help">
+      同时送进模型的批次数。默认 4，与后端 4 个 slot 匹配；实测 4 并发比串行快约 3 倍。调小可省内存，调大需同步提高后端 --parallel。
+    </p>
+  </div>
+
+  <div class="pref-section">
+    <label for="maxTokens">单次最大输出 token</label>
+    <div style="margin-top: 2px">
+      <input id="maxTokens" type="number" data-type="int" data-pref-key="maxTokens" />
+    </div>
+  </div>
+
+  <div class="pref-section">
+    <label for="temperature">temperature</label>
+    <div style="margin-top: 2px">
+      <input id="temperature" type="number" data-type="float" data-pref-key="temperature" />
+    </div>
+  </div>
+
+  <div class="pref-section">
+    <label for="topP">top_p</label>
+    <div style="margin-top: 2px">
+      <input id="topP" type="number" data-type="float" data-pref-key="topP" />
+    </div>
+  </div>
+
+  <div class="pref-section">
+    <label for="topK">top_k</label>
+    <div style="margin-top: 2px">
+      <input id="topK" type="number" data-type="int" data-pref-key="topK" />
+    </div>
+    <p class="small secondary pref-help">官方推荐采样参数：temperature 0.7、top_p 0.6、top_k 20、repeat_penalty 1.05。</p>
+  </div>
+
+  <div class="pref-section">
+    <label for="repeatPenalty">repeat_penalty</label>
+    <div style="margin-top: 2px">
+      <input id="repeatPenalty" type="number" data-type="float" data-pref-key="repeatPenalty" />
+    </div>
+  </div>
+
+  <div class="pref-section">
+    <label><input type="checkbox" data-type="bool" data-pref-key="bilingual" /> 默认生成双语字幕</label>
+    <p class="small secondary pref-help">
+      开启后，每条字幕同时显示原文和译文。也可以直接用插件菜单里的“翻译当前字幕（双语）”。
+    </p>
+    <div style="margin-top: 4px">
+      <label><input type="radio" name="bilingualOrder" value="original-first" /> 原文在上</label>
+      <label style="margin-left: 12px"><input type="radio" name="bilingualOrder" value="translation-first" /> 译文在上</label>
+    </div>
+  </div>
+
+  <div class="pref-section">
+    <label><input type="checkbox" data-type="bool" data-pref-key="keepTags" /> 保留字幕样式标签</label>
+    <p class="small secondary pref-help">翻译前剥离 &lt;i&gt;、{\...} 等标签，译后把原文标签原样套回；关闭则连标签一起翻译。字幕内的分行会先合并成一行再翻译。</p>
+  </div>
+
+  <p class="small secondary pref-help">译文始终保存为视频同目录下、与视频严格同名的字幕文件（如 movie.srt），并自动加载；同名文件已存在时会先弹窗确认是否覆盖，确认后旧文件会移入废纸篓（可恢复）再写入。</p>
+</body>
+</html>

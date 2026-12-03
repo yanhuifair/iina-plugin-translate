@@ -1,0 +1,51 @@
+{
+  "name": "Hy-MT3 字幕翻译",
+  "identifier": "com.fair.iina.hymt-subtitle",
+  "version": "1.0.36",
+  "author": {
+    "name": "Fair"
+  },
+  "description": "使用本地 Tencent Hy-MT3-7B 模型翻译当前字幕，字幕内容不会离开本机。",
+  "entry": "main.js",
+  "preferencesPage": "preferences.html",
+  "helpPage": "help.html",
+  "preferenceDefaults": {
+    "endpoint": "http://127.0.0.1:9931/v1/chat/completions",
+    "model": "hy-mt3-7b",
+    "sourceLang": "auto",
+    "targetLang": "中文",
+    "subtitleTrackName": "Hy-MT3 译文",
+    "batchSize": 12,
+    "concurrency": 4,
+    "maxTokens": 1024,
+    "temperature": 0.7,
+    "topP": 0.6,
+    "topK": 20,
+    "repeatPenalty": 1.05,
+    "ffmpegPath": "",
+    "bilingual": false,
+    "bilingualOrder": "original-first",
+    "autoStartBackend": true,
+    "showProgress": true,
+    "showOverlayProgress": true,
+    "liveActivity": false,
+    "liveActivityUrl": "http://127.0.0.1:9934",
+    "keepTags": true
+  },
+  "permissions": [
+    "network-request",
+    "file-system",
+    "show-osd",
+    "show-alert"
+  ],
+  "allowedDomains": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "localized": {
+    "en": {
+      "name": "Hy-MT3 Subtitle Translator",
+      "description": "Translate the current subtitle with a local Tencent Hy-MT3-7B model. Subtitles never leave your machine."
+    }
+  }
+}

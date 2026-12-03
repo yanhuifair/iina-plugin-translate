@@ -1,0 +1,60 @@
+name: HyMTLiveActivity
+
+options:
+  deploymentTarget:
+    macOS: "27.3"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "27.3"
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+    PRODUCT_NAME: $(TARGET_NAME)
+
+targets:
+  HyMTProgressBridge:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Shared
+    dependencies:
+      - target: HyMTProgressWidget
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fair.iina.hymt-liveactivity
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: HyMT 灵动岛进度
+        CFBundleDisplayName: HyMT 灵动岛进度
+        LSUIElement: true
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+
+  HyMTProgressWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Widget
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fair.iina.hymt-liveactivity.widget
+    info:
+      path: Widget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+
+schemes:
+  HyMTProgressBridge:
+    build:
+      targets:
+        HyMTProgressBridge: [build, run, test, profile, analyze, archive]

@@ -1,0 +1,423 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		11D7425899465ECBB9D86B2D /* ProgressBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2933D812A2277A269EA482F4 /* ProgressBridge.swift */; };
+		149796156E43E48FFCC8790A /* ProgressHTTPServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68DA0ADC4987D71B304FB6DE /* ProgressHTTPServer.swift */; };
+		1EADF140E1ECF36F8B430FDC /* HyMTProgressWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E75A8A3601F8D891060AD221 /* HyMTProgressWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		25404CC12CAA60A50CE82CF2 /* TranslationProgressAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 154142D33182B41FE087E803 /* TranslationProgressAttributes.swift */; };
+		55234434230F4130D3604174 /* HyMTProgressApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C2FD5DA59A7FF19952D507E /* HyMTProgressApp.swift */; };
+		8A21AA7604151A5BAEDB7179 /* HyMTProgressWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3FDC5B99B6D057C952BC3D /* HyMTProgressWidget.swift */; };
+		9AAB992C9EE688F98643F20B /* TranslationProgressAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 154142D33182B41FE087E803 /* TranslationProgressAttributes.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CCD224DDBB7544E5EA74E888 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A91F228AA297ED5D5EFA34F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FD3066BC10EC9ACD63E90AB6;
+			remoteInfo = HyMTProgressWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		15126C4631C00F43A3D4CAE3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1EADF140E1ECF36F8B430FDC /* HyMTProgressWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0B3FDC5B99B6D057C952BC3D /* HyMTProgressWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HyMTProgressWidget.swift; sourceTree = "<group>"; };
+		154142D33182B41FE087E803 /* TranslationProgressAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationProgressAttributes.swift; sourceTree = "<group>"; };
+		2933D812A2277A269EA482F4 /* ProgressBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBridge.swift; sourceTree = "<group>"; };
+		3C2FD5DA59A7FF19952D507E /* HyMTProgressApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HyMTProgressApp.swift; sourceTree = "<group>"; };
+		68DA0ADC4987D71B304FB6DE /* ProgressHTTPServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressHTTPServer.swift; sourceTree = "<group>"; };
+		9AAECEDE425456E6C5056C47 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C5770593DB0CF5CF602DDA12 /* HyMTProgressBridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HyMTProgressBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E75A8A3601F8D891060AD221 /* HyMTProgressWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HyMTProgressWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EF1CB1F9962CC41B3C4B7521 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0BAEEDFA536334C4A577A716 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				154142D33182B41FE087E803 /* TranslationProgressAttributes.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		6DA75E0CB3ECD61D5D421542 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3C2FD5DA59A7FF19952D507E /* HyMTProgressApp.swift */,
+				9AAECEDE425456E6C5056C47 /* Info.plist */,
+				2933D812A2277A269EA482F4 /* ProgressBridge.swift */,
+				68DA0ADC4987D71B304FB6DE /* ProgressHTTPServer.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C08B61C3CF63161BB4C5F191 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C5770593DB0CF5CF602DDA12 /* HyMTProgressBridge.app */,
+				E75A8A3601F8D891060AD221 /* HyMTProgressWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E4AC99969BE720F52483345E /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				0B3FDC5B99B6D057C952BC3D /* HyMTProgressWidget.swift */,
+				EF1CB1F9962CC41B3C4B7521 /* Info.plist */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		E6A354E8EB171DFA157A3946 = {
+			isa = PBXGroup;
+			children = (
+				6DA75E0CB3ECD61D5D421542 /* App */,
+				0BAEEDFA536334C4A577A716 /* Shared */,
+				E4AC99969BE720F52483345E /* Widget */,
+				C08B61C3CF63161BB4C5F191 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0153F2479A9C3C1B9B894B7B /* HyMTProgressBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E68708DBE40DBAFF678D47DE /* Build configuration list for PBXNativeTarget "HyMTProgressBridge" */;
+			buildPhases = (
+				DC4CA7575A249ABD1B7A0612 /* Sources */,
+				15126C4631C00F43A3D4CAE3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				128251B669731567805E1000 /* PBXTargetDependency */,
+			);
+			name = HyMTProgressBridge;
+			packageProductDependencies = (
+			);
+			productName = HyMTProgressBridge;
+			productReference = C5770593DB0CF5CF602DDA12 /* HyMTProgressBridge.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FD3066BC10EC9ACD63E90AB6 /* HyMTProgressWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EF04C08B03E609F9B06FCDE3 /* Build configuration list for PBXNativeTarget "HyMTProgressWidget" */;
+			buildPhases = (
+				DF363BCE508653A26F678283 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HyMTProgressWidget;
+			packageProductDependencies = (
+			);
+			productName = HyMTProgressWidget;
+			productReference = E75A8A3601F8D891060AD221 /* HyMTProgressWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A91F228AA297ED5D5EFA34F0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 437BB7D5B6126A82638E4E42 /* Build configuration list for PBXProject "HyMTLiveActivity" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E6A354E8EB171DFA157A3946;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C08B61C3CF63161BB4C5F191 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0153F2479A9C3C1B9B894B7B /* HyMTProgressBridge */,
+				FD3066BC10EC9ACD63E90AB6 /* HyMTProgressWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DC4CA7575A249ABD1B7A0612 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55234434230F4130D3604174 /* HyMTProgressApp.swift in Sources */,
+				11D7425899465ECBB9D86B2D /* ProgressBridge.swift in Sources */,
+				149796156E43E48FFCC8790A /* ProgressHTTPServer.swift in Sources */,
+				9AAB992C9EE688F98643F20B /* TranslationProgressAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DF363BCE508653A26F678283 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A21AA7604151A5BAEDB7179 /* HyMTProgressWidget.swift in Sources */,
+				25404CC12CAA60A50CE82CF2 /* TranslationProgressAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		128251B669731567805E1000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FD3066BC10EC9ACD63E90AB6 /* HyMTProgressWidget */;
+			targetProxy = CCD224DDBB7544E5EA74E888 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		65B640F02A7142BFD2A84BF4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.3;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7F6A0618F74ACE48417372D3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.3;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		84279F9D556E605ADB9AB925 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.fair.iina.hymt-liveactivity";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		9C5A7F34AA78BFB314544E6F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.fair.iina.hymt-liveactivity.widget";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		BF4A1CDC31E113019DDFF311 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.fair.iina.hymt-liveactivity";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		CB8F71623FFDA87B24FC0FAE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.fair.iina.hymt-liveactivity.widget";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		437BB7D5B6126A82638E4E42 /* Build configuration list for PBXProject "HyMTLiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7F6A0618F74ACE48417372D3 /* Debug */,
+				65B640F02A7142BFD2A84BF4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E68708DBE40DBAFF678D47DE /* Build configuration list for PBXNativeTarget "HyMTProgressBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84279F9D556E605ADB9AB925 /* Debug */,
+				BF4A1CDC31E113019DDFF311 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EF04C08B03E609F9B06FCDE3 /* Build configuration list for PBXNativeTarget "HyMTProgressWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB8F71623FFDA87B24FC0FAE /* Debug */,
+				9C5A7F34AA78BFB314544E6F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A91F228AA297ED5D5EFA34F0 /* Project object */;
+}
